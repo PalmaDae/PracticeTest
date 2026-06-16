@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url:
+    username:
+    password:
+    driver-class-name:
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
