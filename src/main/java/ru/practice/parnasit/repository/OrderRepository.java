@@ -10,8 +10,9 @@ import ru.practice.parnasit.entity.OrderItem;
 import ru.practice.parnasit.enums.Status;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
-public interface OrderRepository extends JpaRepository<Order, Long> {
+public interface OrderRepository extends JpaRepository<Order, UUID> {
     Page<Order> findByStatus(Status status, Pageable pageable);
 
     @Query("SELECT COALESCE(SUM(i.price * i.quantity), 0) FROM Order o JOIN o.orderItems i WHERE o.customerName = :customerName")
